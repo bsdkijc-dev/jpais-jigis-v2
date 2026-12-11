@@ -1,0 +1,168 @@
+# JIGIS v2.0 — Konfigurasi Tata Kelola, Divisi, RACI, Hak Akses & Parameter Kewenangan
+# Organisasi: Judicial Policy and AI System (JPAIS)
+# Status: Disetujui untuk Implementasi Prototipe Lokal (Tanpa Eksekusi Transaksi Otomatis)
+
+system:
+  name: "JPAIS Interdepartmental Governance Intelligence System (JIGIS)"
+  version: "2.0.0"
+  operational_language: "id-ID"
+  design_approval_mode: "human_in_command_only"
+  auto_disbursement_enabled: false
+  ai_final_approval_allowed: false
+
+principles:
+  zero_cost_first: true
+  open_source_preference: true
+  data_sovereignty: true
+  require_process_id_for_expenditure: true
+  immutable_audit_trail: true
+  forbid_simulated_actuals_on_dashboard: true
+
+divisions:
+  DIV-01:
+    name: "Strategic Planning & Institutional Development"
+    role_type: "strategy"
+  DIV-02:
+    name: "Programme & Project Management"
+    role_type: "pmo"
+  DIV-03:
+    name: "Finance, Budgeting & Resource Management"
+    role_type: "finance"
+  DIV-04:
+    name: "Legal, Ethics & Regulatory Compliance"
+    role_type: "legal"
+  DIV-05:
+    name: "Technology, AI & Infrastructure Engineering"
+    role_type: "engineering"
+  DIV-06:
+    name: "Data Governance & Knowledge Management"
+    role_type: "data_governance"
+  DIV-07:
+    name: "Research, Policy & Evaluation"
+    role_type: "research"
+  DIV-08:
+    name: "Operations, Procurement & Administration"
+    role_type: "procurement_ops"
+  DIV-09:
+    name: "Partnership, Funding & Business Development"
+    role_type: "partnership"
+  DIV-10:
+    name: "Monitoring, Evaluation, Risk & Internal Audit"
+    role_type: "independent_audit"
+    independent_from_execution: true
+
+segregation_of_duties:
+  four_separated_functions:
+    - "PROPOSER"
+    - "VERIFIER"
+    - "APPROVER"
+    - "DISBURSER"
+  forbid_self_approval: true
+  ai_agent_restrictions:
+    - "FORBID_FINAL_APPROVAL"
+    - "FORBID_FINANCIAL_TRANSACTION"
+    - "FORBID_PERMISSION_MODIFICATION"
+    - "FORBID_AUDIT_LOG_DELETION"
+    - "FORBID_DATA_FABRICATION"
+    - "FORBID_EXTERNAL_PROPOSAL_SUBMISSION"
+
+role_permissions:
+  HUMAN_PIMPINAN:
+    can_submit_proposal: true
+    can_verify_technical: false
+    can_verify_financial: false
+    can_approve_executive_memo: true
+    can_authorise_expenditure: true
+    can_modify_audit_trail: false
+  DIV_10_AUDIT:
+    can_submit_proposal: false
+    can_execute_procurement: false
+    can_audit_and_flag_risk: true
+    can_view_all_transactions: true
+    can_modify_audit_trail: false
+  AI_AGENT:
+    can_draft_and_validate_schema: true
+    can_compute_readiness_score: true
+    can_read_dashboard: true
+    can_approve_executive_memo: false
+    can_authorise_expenditure: false
+    can_execute_payment: false
+    can_modify_audit_trail: false
+
+# Parameter berikut wajib diisi angka/kebijakan definitif oleh Pimpinan JPAIS sebelum transaksi nyata.
+authority_thresholds_placeholders:
+  tier_1_routine_delegated_max_idr: null # [PLACEHOLDER: Tetapkan batas nominal Tier 1]
+  tier_2_executive_approval_min_idr: null # [PLACEHOLDER: Tetapkan batas nominal Tier 2]
+  budget_change_materiality_pct: null # [PLACEHOLDER: Tetapkan persentase materialitas]
+  budget_change_materiality_idr: null # [PLACEHOLDER: Tetapkan nominal materialitas]
+  contingency_emergency_max_idr: null # [PLACEHOLDER: Tetapkan batas darurat]
+  sla_review_days: null # [PLACEHOLDER: Tetapkan hari kerja tinjauan lintas divisi]
+
+readiness_score_weights:
+  strategic_alignment: 15
+  need_clarity: 10
+  business_process: 15
+  technical_feasibility: 10
+  cost_reasonableness: 15
+  outputs_and_outcomes: 15
+  legal_and_risk_compliance: 10
+  document_completeness: 10
+
+readiness_score_bands:
+  - min: 90
+    max: 100
+    label: "Siap dipertimbangkan pimpinan"
+  - min: 80
+    max: 89
+    label: "Siap setelah perbaikan minor"
+  - min: 70
+    max: 79
+    label: "Revisi diperlukan"
+  - min: 50
+    max: 69
+    label: "Perbaikan substansial diperlukan"
+  - min: 0
+    max: 49
+    label: "Belum siap diajukan"
+
+workflow_stages:
+  - stage: 1
+    code: "STAGE-01"
+    name: "Programme Initiation"
+    document: "Programme Concept Note"
+  - stage: 2
+    code: "STAGE-02"
+    name: "Technical Assessment"
+    document: "Technical Feasibility Assessment"
+  - stage: 3
+    code: "STAGE-03"
+    name: "Business Process Validation"
+    document: "Business Process and Implementation Plan"
+  - stage: 4
+    code: "STAGE-04"
+    name: "Financial Planning"
+    document: "Detailed Budget and Financial Justification"
+  - stage: 5
+    code: "STAGE-05"
+    name: "Legal and Risk Verification"
+    document: "Compliance and Risk Assessment"
+  - stage: 6
+    code: "STAGE-06"
+    name: "Cross-Division Review"
+    document: "Interdepartmental Review Record"
+  - stage: 7
+    code: "STAGE-07"
+    name: "Executive Approval"
+    document: "Executive Financial Approval Memo"
+  - stage: 8
+    code: "STAGE-08"
+    name: "Implementation and Expenditure Control"
+    document: "Procurement & Expenditure Record"
+  - stage: 9
+    code: "STAGE-09"
+    name: "Monitoring and Evaluation"
+    document: "Monitoring Dashboard & Evaluation Report"
+  - stage: 10
+    code: "STAGE-10"
+    name: "Closure and Accountability"
+    document: "Final Accountability Record"
